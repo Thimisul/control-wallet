@@ -30,7 +30,6 @@ export default {
           return {
             ...token,
             id: u.id,
-            randomKey: u.randomKey,
           };
         }
         return token;
@@ -41,7 +40,6 @@ export default {
           user: {
             ...params.session.user,
             id: params.token.id as string,
-            randomKey: params.token.randomKey,
           },
         };
       },

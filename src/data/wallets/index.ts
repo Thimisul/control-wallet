@@ -1,7 +1,6 @@
 import { prisma } from "@/services/database";
 import { Participant, Prisma, Wallet } from "@prisma/client";
 import { Decimal } from "@prisma/client/runtime/library";
-import { ca } from "date-fns/locale";
 
 export type WalletFilters = {
   id?: number;

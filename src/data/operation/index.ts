@@ -36,7 +36,7 @@ export const getAllOperations = async (filters: OperationFilters): Promise<{ dat
     const data = await prisma.operation.findMany({
       where: {
         ...(filters.id && { id: filters.id }),
-        ...(filters.categoryId && { wallet: filters.categoryId }),
+        ...(filters.categoryId && { categoryId: filters.categoryId }),
         ...(filters.observation && { observation:{ contains: filters.observation } }),
         ...(filters.entranceWalletId && { entranceWalletId: filters.entranceWalletId }),
         ...(filters.exitWalletId && { exitWalletId: filters.exitWalletId }),
@@ -153,7 +153,7 @@ export const deleteOperationById = async (id: number): Promise<{data: Operation 
   return {data};
 }catch(error){    
   if (error instanceof Prisma.PrismaClientKnownRequestError) {
-    const messageError = error.code + error.message
+    const messageError = `${error.code}: ${error.message}`
     return { data: null, messageError }
   }
   if (error instanceof Error) {

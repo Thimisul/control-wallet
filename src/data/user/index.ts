@@ -25,6 +25,12 @@ export const getAllUsers = async (filters: UserFilters): Promise<{data: UserGetP
       ...(filters.name && { name: { contains: filters.name } }),
       ...(filters.email && { email: { contains: filters.email } }),
     },
+    select: {
+      id: true,
+      name: true,
+      email: true,
+      image: true,
+    },
   });
   return {data};
 }catch(error){
@@ -85,7 +91,7 @@ export const createUser = async (user: Prisma.UserCreateInput): Promise<{data: U
     return { data: null, messageError };  }
   if (error instanceof Error) {
     const messageError = error.message
-    return { data: null, messageError }; null
+    return { data: null, messageError };
   }
 }
 return { data: null, messageError: "Unknown error or no data found" };

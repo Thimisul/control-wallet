@@ -146,7 +146,7 @@ return { data: null, messageError: "Unknown error or no data found" };
       return { data }
     } catch (error) {
       if (error instanceof Prisma.PrismaClientKnownRequestError) {
-        const messageError = error.code + error.message
+        const messageError = `${error.code}: ${error.message}`
         return { data: null, messageError }
       }
       if (error instanceof Error) {

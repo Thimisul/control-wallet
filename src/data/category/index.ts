@@ -141,7 +141,7 @@ export const deleteCategoryById = async (id: number): Promise<{ data: Category |
     return { data }
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError) {
-      const messageError = error.code + error.message
+      const messageError = `${error.code}: ${error.message}`
       return { data: null, messageError }
     }
     if (error instanceof Error) {

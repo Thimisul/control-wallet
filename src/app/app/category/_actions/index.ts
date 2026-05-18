@@ -1,7 +1,6 @@
 'use server'
 import { CategoryFilters, CategoryGetPayloadType, createCategory, deleteCategoryById, getAllCategories, getCategoryById, updateCategoryById } from "@/data/category";
 import { Category, CategoryType, Prisma } from "@prisma/client";
-import { da } from "date-fns/locale";
 import { revalidatePath } from "next/cache";
 
 
